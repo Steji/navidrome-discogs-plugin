@@ -1,0 +1,28 @@
+{
+  "$schema": "https://raw.githubusercontent.com/navidrome/navidrome/refs/heads/master/plugins/manifest-schema.json",
+  "name": "Discogs Metadata Agent",
+  "author": "steji",
+  "version": "1.0.0",
+  "description": "Fetches album cover art and artist images from Discogs",
+  "website": "https://github.com/steji/navidrome-discogs-plugin",
+  "permissions": {
+    "http": {
+      "reason": "Query Discogs search API for album cover art and artist images",
+      "requiredHosts": [
+        "api.discogs.com"
+      ]
+    }
+  },
+  "config": {
+    "schema": {
+      "type": "object",
+      "properties": {
+        "token": {
+          "type": "string",
+          "title": "Discogs Personal Access Token",
+          "description": "Optional Discogs token for higher rate limits"
+        }
+      }
+    }
+  }
+}

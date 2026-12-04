@@ -1,0 +1,6 @@
+*.wasm
+*.ndp
+.work/
+navidrome-*/
+tmp/
+dist/
