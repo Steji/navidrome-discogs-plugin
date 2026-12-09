@@ -73,7 +73,7 @@ func (d *discogsPlugin) GetAlbumImages(req metadata.AlbumRequest) (*metadata.Alb
 	}
 
 	q := url.Values{}
-	q.Set("type", "release")
+	q.Set("type", "master")
 	q.Set("per_page", "5")
 	if album != "" {
 		q.Set("release_title", album)
@@ -88,6 +88,14 @@ func (d *discogsPlugin) GetAlbumImages(req metadata.AlbumRequest) (*metadata.Alb
 	}
 
 	imageURL := pickBestImageURL(results)
+	if imageURL == "" {
+		q.Set("type", "release")
+		results, err = searchDiscogs(q)
+		if err != nil {
+			return nil, err
+		}
+		imageURL = pickBestImageURL(results)
+	}
 	if imageURL == "" {
 		return &metadata.AlbumImagesResponse{}, nil
 	}
